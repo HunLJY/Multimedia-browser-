@@ -1,0 +1,820 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>LumiShelf · 光屉 — 本地影像库</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css?v=3.7.23">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6M9 13h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-gif" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9H7.5A1.5 1.5 0 0 0 6 10.5v3A1.5 1.5 0 0 0 7.5 15H10v-3H8.5M12 9v6M16 15V9h4M16 12h3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l10.7-6.8a1 1 0 0 0 0-1.8L9.5 4.3A1 1 0 0 0 8 5.2Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 7v6h-6M20 13a8 8 0 1 1-2.3-5.7L21 10"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-slideshow" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M10 8l5 3-5 3Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.2 3.2M6.2 6.2C3.1 8.2 2 12 2 12a17.7 17.7 0 0 0 4.4 5.1A9.7 9.7 0 0 0 12 19c1 0 2-.2 2.9-.6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.3 8.3 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 0 1 5.3.8c0 1.8-2.8 2.1-2.8 4M12 18v.2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h7"/></symbol>
+    <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h4l2 3h7a2 2 0 0 1 2 2v2"/><path d="m3 19 3-8h16l-3 8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+    <symbol id="i-mosaic" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></symbol>
+    <symbol id="i-treemap" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 13h9M12 8h9M17 8v18M12 17h9"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 4h16"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  </svg>
+
+  <svg class="svg-sprite" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="sharpen-soft" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.08 0 -0.08 1.32 -0.08 0 -0.08 0"/>
+      </filter>
+      <filter id="sharpen-strong" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.14 0 -0.14 1.56 -0.14 0 -0.14 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-aperture"></span>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">LumiShelf</div>
+          <div class="brand-sub">光屉 · 本地影像库</div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" title="收起侧栏" aria-label="收起侧栏">
+          <svg><use href="#i-chevron-left"/></svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="媒体筛选">
+        <div class="side-label">媒体库</div>
+        <button class="nav-item active" data-filter="all">
+          <svg><use href="#i-grid"/></svg><span>全部媒体</span><em id="navCountAll">0</em>
+        </button>
+        <button class="nav-item" id="navFolders" title="切换到文件夹视图">
+          <svg><use href="#i-folder"/></svg><span>文件夹</span><em id="navCountFolders">0</em>
+        </button>
+        <button class="nav-item" data-filter="image">
+          <svg><use href="#i-image"/></svg><span>图片</span><em id="navCountImage">0</em>
+        </button>
+        <button class="nav-item" data-filter="video">
+          <svg><use href="#i-video"/></svg><span>视频</span><em id="navCountVideo">0</em>
+        </button>
+        <button class="nav-item" data-filter="audio">
+          <svg><use href="#i-audio"/></svg><span>音频</span><em id="navCountAudio">0</em>
+        </button>
+        <button class="nav-item" data-filter="gif">
+          <svg><use href="#i-gif"/></svg><span>动图 GIF</span><em id="navCountGif">0</em>
+        </button>
+        <button class="nav-item" data-filter="favorite">
+          <svg><use href="#i-star"/></svg><span>收藏</span><em id="navCountFav">0</em>
+        </button>
+        <div class="side-label">智能分类</div>
+        <button class="nav-item" data-filter="screenshot">
+          <svg><use href="#i-monitor"/></svg><span>截图</span><em id="navCountScreenshot">0</em>
+        </button>
+        <button class="nav-item" data-filter="camera">
+          <svg><use href="#i-image"/></svg><span>相机 / 手机</span><em id="navCountCamera">0</em>
+        </button>
+        <button class="nav-item" data-filter="large">
+          <svg><use href="#i-treemap"/></svg><span>大文件</span><em id="navCountLarge">0</em>
+        </button>
+        <button class="nav-item" data-filter="recent7">
+          <svg><use href="#i-clock"/></svg><span>最近 7 天</span><em id="navCountRecent7">0</em>
+        </button>
+        <button class="nav-item" data-filter="recent30">
+          <svg><use href="#i-clock"/></svg><span>最近 30 天</span><em id="navCountRecent30">0</em>
+        </button>
+        <div class="side-label">时间线</div>
+        <div class="year-list" id="yearList"></div>
+      </nav>
+
+      <div class="side-section recent-section">
+        <div class="side-label-row">
+          <div class="side-label">最近打开</div>
+          <button class="mini-link" id="clearRecent" title="清空最近记录">清空</button>
+        </div>
+        <div class="recent-list" id="recentList">
+          <p class="side-empty">还没有打开过文件夹</p>
+        </div>
+      </div>
+
+      <div class="side-spacer"></div>
+
+      <div class="side-tools">
+        <button class="tool-row" id="rescanBtn">
+          <svg><use href="#i-refresh"/></svg><span>重新扫描</span><kbd>F5</kbd>
+        </button>
+        <button class="tool-row" id="cacheBtn">
+          <svg><use href="#i-trash"/></svg><span>清理预览缓存</span>
+        </button>
+        <button class="tool-row" id="helpBtn">
+          <svg><use href="#i-help"/></svg><span>快捷键与格式</span><kbd>?</kbd>
+        </button>
+        <button class="tool-row" id="settingsSideBtn">
+          <svg><use href="#i-settings"/></svg><span>设置与界面风格</span>
+        </button>
+      </div>
+
+      <div class="privacy-note">
+        <span class="privacy-dot"></span>
+        <span>本地运行，文件不会上传</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" title="打开侧栏" aria-label="打开侧栏">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+        <div class="path-block">
+          <div class="eyebrow">MEDIA LIBRARY</div>
+          <button class="path-button" id="pathButton" title="打开其他文件夹">
+            <span class="path-dot"></span>
+            <span id="currentName">选择你的影像文件夹</span>
+            <svg class="chev"><use href="#i-chevron-down"/></svg>
+          </button>
+        </div>
+
+        <div class="search-box" id="searchBox">
+          <svg class="search-icon"><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索文件名、扩展名或子目录…">
+          <kbd>/</kbd>
+          <button class="search-clear" id="searchClear" aria-label="清空搜索"><svg><use href="#i-x"/></svg></button>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-btn" id="refreshTopBtn" title="刷新当前媒体资源"><svg><use href="#i-refresh"/></svg></button>
+          <button class="icon-btn" id="uploadBtn" title="上传到电脑收件箱" hidden><svg><use href="#i-upload"/></svg></button>
+          <input id="uploadInput" type="file" multiple accept="image/*,video/*,audio/*" hidden />
+          <button class="icon-btn" id="remoteChooseDirBtn" title="选择目录" hidden><svg><use href="#i-folder-plus"/></svg></button>
+          <button class="icon-btn" id="controlBtn" title="远程控制模式"><svg><use href="#i-shield"/></svg></button>
+          <button class="icon-btn" id="lanBtn" title="局域网共享"><svg><use href="#i-wifi"/></svg></button>
+          <button class="icon-btn" id="settingsBtn" title="设置"><svg><use href="#i-settings"/></svg></button>
+          <button class="icon-btn mobile-only" id="searchToggleBtn" title="搜索"><svg><use href="#i-search"/></svg></button>
+          <button class="icon-btn" id="hideOverlaysBtn" title="专注看图：隐藏缩略图叠加图标"><svg><use href="#i-eye-off"/></svg></button>
+          <button class="icon-btn" id="seamlessBtn" title="无缝方格视图"><svg><use href="#i-mosaic"/></svg></button>
+          <button class="icon-btn" id="densityBtn" title="切换缩略图密度"><svg><use href="#i-grid"/></svg></button>
+        </div>
+      </header>
+
+      <div class="remote-dir-bar" id="remoteDirBar" hidden>
+        <div class="remote-dir-copy">
+          <span>当前扫描目录</span>
+          <strong id="remoteDirPath">未选择</strong>
+        </div>
+        <button class="primary-btn small" id="remoteDirChooseBtn"><svg><use href="#i-folder-plus"/></svg>选择目录</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="path-crumb" id="fullPath" title="">未选择文件夹</div>
+        <div class="toolbar-actions">
+          <div class="view-switch" id="viewSwitch" role="group" aria-label="显示方式">
+            <button type="button" data-view="media" class="active" title="媒体缩略图"><svg><use href="#i-grid"/></svg><span>媒体</span></button>
+            <button type="button" data-view="folders" title="按文件夹逐层浏览"><svg><use href="#i-folder"/></svg><span>文件夹</span></button>
+            <button type="button" data-view="space" title="空间占比可视化"><svg><use href="#i-treemap"/></svg><span>空间</span></button>
+          </div>
+          <button class="pill-toggle" id="selectModeBtn" title="多选文件">多选</button>
+          <button class="pill-toggle active" id="recursiveBtn" title="切换是否扫描子文件夹">
+            <span class="toggle-check"><svg><use href="#i-check"/></svg></span>
+            含子文件夹
+          </button>
+          <label class="select-wrap" title="排序方式">
+            <svg><use href="#i-clock"/></svg>
+            <select id="sortSelect">
+              <option value="modified-desc">最近修改</option>
+              <option value="modified-asc">最早修改</option>
+              <option value="name-asc">名称 A → Z</option>
+              <option value="name-desc">名称 Z → A</option>
+              <option value="size-desc">文件最大</option>
+              <option value="size-asc">文件最小</option>
+              <option value="type">按类型</option>
+            </select>
+          </label>
+          <label class="select-wrap filter-wrap" title="按文件大小筛选">
+            <svg><use href="#i-treemap"/></svg>
+            <select id="sizeFilter">
+              <option value="">全部大小</option>
+              <option value="lt1">小于 1 MB</option>
+              <option value="1to10">1–10 MB</option>
+              <option value="10to100">10–100 MB</option>
+              <option value="100to1000">100 MB–1 GB</option>
+              <option value="gt1000">大于 1 GB</option>
+            </select>
+          </label>
+          <label class="select-wrap filter-wrap" title="按文件类型 / 扩展名筛选">
+            <svg><use href="#i-image"/></svg>
+            <select id="typeFilter"><option value="">全部类型</option></select>
+          </label>
+          <label class="select-wrap filter-wrap ext-filter-wrap" title="输入具体后缀；多个后缀用逗号或空格分隔，例如 jpg, png, heic, cr2">
+            <svg><use href="#i-sliders"/></svg>
+            <input id="extFilter" type="text" autocomplete="off" spellcheck="false" placeholder="具体后缀，如 jpg,png,raw">
+          </label>
+          <label class="thumb-size-control" title="拖动调整缩略图大小；无缝视图支持更小尺寸">
+            <svg><use href="#i-grid"/></svg>
+            <input type="range" id="thumbSizeRange" min="72" max="360" step="8" value="224" aria-label="缩略图尺寸">
+            <span id="thumbSizeValue">224</span>
+          </label>
+          <button class="icon-btn subtle" id="refreshBtn" title="重新扫描 (F5)"><svg><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+
+      <div class="scan-strip" id="scanStrip" hidden>
+        <span class="spinner"></span>
+        <div class="scan-info">
+          <strong id="scanTitle">正在扫描文件夹…</strong>
+          <div class="scan-progress"><span id="scanProgressBar"></span></div>
+        </div>
+        <span class="scan-count" id="scanCount">0 项</span>
+        <button class="text-btn" id="cancelScanBtn">停止</button>
+      </div>
+
+      <div class="selection-bar" id="selectionBar" hidden>
+        <span class="selection-count" id="selectionCount">已选 0 项</span>
+        <div class="selection-actions">
+          <button class="ghost-btn small" id="selectAllBtn">全选当前</button>
+          <button class="primary-btn small" id="moveSelectedBtn"><svg><use href="#i-folder"/></svg>移动到…</button>
+          <button class="ghost-btn small" id="clearSelectionBtn">取消选择</button>
+        </div>
+      </div>
+
+      <section class="content" id="content">
+        <div class="scope-bar" id="scopeBar" hidden>
+          <button class="scope-back" id="scopeBack" type="button"><svg><use href="#i-chevron-left"/></svg>上一级</button>
+          <span class="scope-divider"></span>
+          <svg class="scope-folder-icon"><use href="#i-folder-open"/></svg>
+          <strong id="scopePath">根目录</strong>
+          <span id="scopeCount"></span>
+        </div>
+
+        <div class="welcome" id="welcomeState">
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-card art-card-back"></div>
+            <div class="art-card art-card-mid"></div>
+            <div class="art-card art-card-front">
+              <div class="art-sun"></div>
+              <div class="art-mountains"><span></span><span></span></div>
+              <div class="art-play"><svg><use href="#i-play"/></svg></div>
+              <div class="art-strip"><i></i><i></i><i></i></div>
+            </div>
+            <div class="art-glow"></div>
+          </div>
+          <div class="welcome-eyebrow">YOUR PRIVATE SCREENING ROOM</div>
+          <h1>把一整个文件夹，<br><span>变成你的私人放映室。</span></h1>
+          <p class="welcome-desc">自动扫描图片与视频，极速缩略图预览，支持 GIF 动图和 0.1×–32× 倍速播放。所有内容只在本机读取。</p>
+          <div class="welcome-actions">
+            <button class="primary-btn" id="welcomeChoose">
+              <svg><use href="#i-folder-plus"/></svg>选择文件夹
+            </button>
+            <button class="ghost-btn" id="welcomePath">手动输入路径</button>
+            <button class="ghost-btn sample-btn" id="welcomeSamples" hidden>
+              <svg><use href="#i-play"/></svg>试用示例素材
+            </button>
+          </div>
+          <div class="quick-paths" id="quickPaths"></div>
+          <div class="format-note">
+            <span>JPG · PNG · GIF · WebP · AVIF · HEIC</span>
+            <i></i>
+            <span>MP4 · MOV · MKV · AVI · WebM · M4V</span>
+            <i></i>
+            <span>等 90+ 格式</span>
+          </div>
+        </div>
+
+        <div class="skeleton-grid" id="skeletonGrid" hidden>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div>
+        </div>
+
+        <div class="gallery" id="gallery" hidden></div>
+
+        <div class="folder-browser" id="folderBrowserView" hidden>
+          <section class="browser-section" id="subfolderSection" hidden>
+            <div class="browser-heading">
+              <span><svg><use href="#i-folder"/></svg>文件夹</span>
+              <em id="subfolderCount"></em>
+            </div>
+            <div class="folder-grid" id="folderGrid"></div>
+          </section>
+          <section class="browser-section" id="currentFilesSection" hidden>
+            <div class="browser-heading">
+              <span><svg><use href="#i-image"/></svg>当前目录文件</span>
+              <em id="currentFilesCount"></em>
+            </div>
+            <div class="gallery" id="currentFilesGrid"></div>
+          </section>
+        </div>
+
+        <div class="space-view" id="spaceView" hidden>
+          <div class="space-head">
+            <span class="space-legend"><i></i>矩形面积 = 文件大小</span>
+            <span class="space-hint">点击文件夹下钻 · 点击文件打开 · 悬停查看详情 · 滚轮缩放</span>
+            <span id="spaceSummary"></span>
+            <div class="space-tools" role="group" aria-label="空间视图缩放">
+              <button type="button" id="spaceZoomOut" title="缩小">−</button>
+              <span id="spaceZoomLevel">100%</span>
+              <button type="button" id="spaceZoomIn" title="放大">+</button>
+              <button type="button" id="spaceZoomReset" title="恢复适应窗口">适应</button>
+            </div>
+          </div>
+          <div class="treemap-root" id="spaceCanvas"><div class="treemap-surface" id="spaceSurface"></div></div>
+        </div>
+
+        <div class="no-results" id="noResults" hidden>
+          <div class="no-results-icon"><svg><use href="#i-search"/></svg></div>
+          <h2 id="noResultsTitle">没有匹配的媒体</h2>
+          <p id="noResultsDesc">换一个关键词，或切换到“全部媒体”看看。</p>
+          <button class="ghost-btn" id="clearFiltersBtn">清除筛选</button>
+        </div>
+
+        <div id="loadSentinel" class="load-sentinel" hidden>
+          <span class="spinner small"></span><span>正在载入更多…</span>
+        </div>
+      </section>
+
+      <footer class="statusbar">
+        <div class="status-left">
+          <span id="statusText"></span>
+          <button class="status-version" id="versionBadge" type="button" title="查看版本与帮助">v3.7.23</button>
+        </div>
+        <div class="status-right">
+          <span id="scanMeta"></span>
+          <span class="status-sep"></span>
+          <span id="ffmpegStatus">检测播放引擎…</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="remote-notice" id="remoteNotice" hidden>
+    <svg><use href="#i-shield"/></svg>
+    <div><strong id="remoteNoticeTitle">远程控制</strong><span id="remoteNoticeText"></span></div>
+    <button id="remoteNoticeClose" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <!-- Viewer -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="媒体查看器">    <div class="viewer-topbar">
+      <div class="viewer-heading">
+        <div class="viewer-type-badge" id="viewerType">IMAGE</div>
+        <div>
+          <h2 id="viewerName">文件名</h2>
+          <p id="viewerSub">路径</p>
+        </div>
+      </div>
+      <div class="viewer-top-actions">
+        <button class="viewer-icon-btn" id="viewerZoomOut" title="缩小"><svg><use href="#i-zoom-out"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerZoomReset" title="重置缩放">100%</button>
+        <button class="viewer-icon-btn" id="viewerZoomIn" title="放大"><svg><use href="#i-zoom-in"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerPicture" title="画面设置"><svg><use href="#i-sliders"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerFav" title="收藏"><svg><use href="#i-star"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerDownload" title="下载当前文件" hidden><svg><use href="#i-download"/></svg></button>
+        <button class="viewer-icon-btn danger" id="viewerDelete" title="删除当前文件（回收站）" hidden><svg><use href="#i-trash"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerReveal" title="打开所在文件夹"><svg><use href="#i-folder-open"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerExternal" title="用系统默认程序打开"><svg><use href="#i-external"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerHideUi" title="隐藏所有按钮"><svg><use href="#i-eye-off"/></svg></button>
+        <button class="viewer-icon-btn" id="viewerFullscreen" title="全屏 (F)"><svg><use href="#i-expand"/></svg></button>
+        <button class="viewer-close" id="viewerClose" title="关闭 (Esc)"><svg><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+
+    <button class="viewer-arrow prev" id="viewerPrev" title="上一个 (←)" aria-label="上一个"><svg><use href="#i-chevron-left"/></svg></button>
+    <button class="viewer-arrow next" id="viewerNext" title="下一个 (→)" aria-label="下一个"><svg><use href="#i-chevron-right"/></svg></button>
+
+      <div class="viewer-stage" id="viewerStage">
+        <div class="stage-loading" id="stageLoading"><span class="spinner"></span><span>正在读取媒体…</span></div>
+        <img id="viewerImage" class="viewer-image" alt="" draggable="false" hidden>
+        <video id="viewerVideo" class="viewer-video" playsinline preload="metadata" hidden></video>
+        <div class="audio-panel" id="audioPanel" hidden>
+          <div class="audio-cover-wrap"><img id="audioCover" alt="" hidden /><svg class="audio-cover-icon"><use href="#i-audio"/></svg></div>
+          <h3 id="audioTitle">音频</h3>
+          <p id="audioArtist">未知艺术家</p>
+          <audio id="viewerAudio" controls preload="metadata"></audio>
+        </div>
+
+        <div class="viewer-action-hint" id="viewerActionHint" hidden></div>
+
+      <div class="transcode-panel" id="transcodePanel" hidden>
+        <div class="transcode-icon"><span class="spinner"></span></div>
+        <h3>正在生成兼容播放版本</h3>
+        <p id="transcodeDesc">此格式需要转换一次，之后会直接使用缓存播放。</p>
+        <div class="transcode-progress"><span id="transcodeBar"></span></div>
+        <div class="transcode-actions">
+          <span id="transcodePercent">0%</span>
+          <button class="text-btn" id="cancelTranscode">取消转换</button>
+        </div>
+      </div>
+
+      <div class="stage-fallback" id="stageFallback" hidden>
+        <div class="fallback-icon"><svg><use href="#i-image"/></svg></div>
+        <h3 id="fallbackTitle">这个格式暂时无法在浏览器中预览</h3>
+        <p id="fallbackDesc">你仍然可以用系统默认程序打开它。</p>
+        <div class="fallback-actions">
+          <button class="primary-btn small" id="fallbackOpen"><svg><use href="#i-external"/></svg>用系统程序打开</button>
+          <button class="ghost-btn small" id="fallbackReveal"><svg><use href="#i-folder-open"/></svg>打开所在文件夹</button>
+        </div>
+      </div>
+
+      <div class="zoom-hud" id="zoomHud" hidden>100%</div>
+    </div>
+
+    <div class="viewer-bottombar">
+      <div class="viewer-meta">        <span id="viewerPosition">1 / 1</span>
+        <span class="meta-sep"></span>
+        <span id="viewerDimensions">—</span>
+        <span class="meta-sep"></span>
+        <span id="viewerSize">—</span>
+        <span class="meta-sep"></span>
+        <span id="viewerDate">—</span>
+        <span class="gif-live" id="gifLive" hidden><i></i>GIF 动图</span>
+      </div>
+
+      <div class="viewer-controls image-controls" id="imageControls">
+        <button class="ctrl-btn" id="zoomOut" title="缩小 (-)"><svg><use href="#i-zoom-out"/></svg></button>
+        <button class="zoom-value" id="zoomReset" title="重置缩放 (0)">100%</button>
+        <button class="ctrl-btn" id="zoomIn" title="放大 (+)"><svg><use href="#i-zoom-in"/></svg></button>
+        <span class="ctrl-divider"></span>
+        <button class="ctrl-btn active" id="sharpenBtn" title="自动插值锐化" aria-pressed="true"><svg><use href="#i-sparkle"/></svg></button>
+        <button class="ctrl-btn" id="rotateBtn" title="旋转 90° (R)"><svg><use href="#i-rotate"/></svg></button>
+        <button class="ctrl-btn" id="slideshowBtn" title="幻灯片播放 (S)"><svg><use href="#i-slideshow"/></svg></button>
+      </div>
+
+      <div class="viewer-controls video-controls" id="videoControls" hidden>
+        <div class="video-progress" id="videoProgress">
+          <button type="button" class="video-progress-btn" id="videoPlayBtn" title="播放 / 暂停">▶</button>
+          <span class="video-time" id="videoCurrent">0:00</span>
+          <input id="videoSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度">
+          <span class="video-time" id="videoDuration">0:00</span>
+          <button type="button" class="video-progress-btn" id="videoMuteBtn" title="静音">🔊</button>
+          <input id="videoVolume" class="video-volume" type="range" min="0" max="100" step="1" value="100" aria-label="音量">
+          <button type="button" class="video-progress-btn" id="videoFullscreenBtn" title="全屏">⛶</button>
+        </div>
+        <span class="ctrl-label">播放速度</span>
+        <div class="speed-chips" id="speedChips">
+          <button data-speed="0.5">0.5×</button>
+          <button data-speed="1" class="active">1×</button>
+          <button data-speed="2">2×</button>
+          <button data-speed="4">4×</button>
+          <button data-speed="8">8×</button>
+          <button data-speed="16">16×</button>
+        </div>
+        <label class="speed-more">
+          <select id="speedMore" aria-label="更多播放速度">
+            <option value="">更多倍速</option>
+            <option value="0.1">0.1×</option>
+            <option value="0.25">0.25×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2.5">2.5×</option>
+            <option value="3">3×</option>
+            <option value="6">6×</option>
+            <option value="12">12×</option>
+            <option value="24">24×</option>
+            <option value="32">32×</option>
+          </select>
+        </label>
+        <label class="speed-custom" title="自定义倍速（0.1×–32×）">
+          <input id="speedInput" type="number" min="0.1" max="32" step="0.1" value="1" inputmode="decimal" aria-label="自定义播放速度">
+          <span>×</span>
+        </label>
+        <span class="ctrl-divider"></span>
+        <button class="ctrl-btn" id="loopBtn" title="循环播放"><svg><use href="#i-repeat"/></svg></button>
+        <button class="ctrl-btn" id="screenshotBtn" title="截取当前画面"><svg><use href="#i-camera"/></svg></button>
+      </div>
+    </div>
+    <div class="viewer-hint" id="viewerHint">← → 切换 · 滚轮缩放 · F 全屏 · Esc 关闭</div>
+  </div>
+
+  <!-- Path dialog -->
+  <div class="dialog-layer" id="pathDialog" hidden>
+    <div class="dialog path-dialog" role="dialog" aria-modal="true" aria-labelledby="pathDialogTitle">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">OPEN A LIBRARY</div>
+          <h2 id="pathDialogTitle">打开媒体文件夹</h2>
+        </div>
+        <button class="icon-btn" data-close-dialog="pathDialog" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <p class="dialog-copy">选择或粘贴一个文件夹路径，LumiShelf 会递归扫描其中的图片与视频。</p>
+      <form id="pathForm" class="path-form">
+        <div class="path-input-wrap">
+          <svg><use href="#i-folder"/></svg>
+          <input id="pathInput" type="text" autocomplete="off" spellcheck="false" placeholder="例如 D:\Photos 或 \\NAS\Media">
+        </div>
+        <button type="button" class="ghost-btn" id="browseBtn"><svg><use href="#i-folder-open"/></svg>浏览目录</button>
+        <button type="submit" class="primary-btn"><svg><use href="#i-chevron-right"/></svg>打开</button>
+      </form>
+
+      <div class="folder-browser" id="folderBrowser" hidden>
+        <div class="fb-head">
+          <button class="icon-btn" id="browseUp" title="上一级" aria-label="上一级"><svg><use href="#i-chevron-left"/></svg></button>
+          <div class="fb-path" id="browsePath">此电脑</div>
+          <button class="mini-link" id="browseRefresh">刷新</button>
+        </div>
+        <div class="fb-list" id="browseList"></div>
+        <div class="fb-foot">
+          <span id="browseHint">选择一个文件夹逐层浏览</span>
+          <button class="primary-btn small" id="browseUse" hidden><svg><use href="#i-check"/></svg>使用此文件夹</button>
+        </div>
+      </div>
+
+      <div class="dialog-section">
+        <div class="dialog-section-title">快捷位置</div>
+        <div class="quick-grid" id="dialogQuickPaths"></div>
+      </div>
+      <div class="dialog-section">
+        <div class="dialog-section-title">最近打开</div>
+        <div class="dialog-recents" id="dialogRecents"></div>
+      </div>
+      <p class="dialog-footnote"><svg><use href="#i-info"/></svg>支持 UNC 网络路径；隐藏目录与系统目录会被自动跳过。</p>
+    </div>
+  </div>
+
+  <!-- Help dialog -->
+  <div class="dialog-layer" id="helpDialog" hidden>
+    <div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">QUICK REFERENCE</div>
+          <h2 id="helpTitle">快捷键与播放能力</h2>
+        </div>
+        <button class="icon-btn" data-close-dialog="helpDialog" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="help-columns">
+        <div>
+          <div class="dialog-section-title">浏览</div>
+          <div class="shortcut-row"><span>选择文件夹</span><kbd>Ctrl O</kbd></div>
+          <div class="shortcut-row"><span>聚焦搜索</span><kbd>/</kbd></div>
+          <div class="shortcut-row"><span>重新扫描</span><kbd>F5</kbd></div>
+          <div class="shortcut-row"><span>缩略图密度</span><kbd>G</kbd></div>
+          <div class="shortcut-row"><span>拖动缩略图 / 空白处滚动</span><kbd>鼠标拖拽</kbd></div>
+          <div class="shortcut-row"><span>媒体 / 文件夹视图</span><kbd>顶部切换</kbd></div>
+          <div class="shortcut-row"><span>文件夹逐层浏览</span><kbd>文件夹视图</kbd></div>
+          <div class="shortcut-row"><span>空间占比 / 缩放 / 下钻</span><kbd>空间视图 + 滚轮</kbd></div>
+          <div class="shortcut-row"><span>无缝方格</span><kbd>右上角方格</kbd></div>
+          <div class="shortcut-row"><span>上一项 / 下一项</span><kbd>A / D</kbd></div>
+          <div class="shortcut-row"><span>视频快退 / 快进</span><kbd>← / → 长按 6× / 3×</kbd></div>
+          <div class="shortcut-row"><span>关闭查看器</span><kbd>Esc</kbd></div>
+        </div>
+        <div>
+          <div class="dialog-section-title">查看与播放</div>
+          <div class="shortcut-row"><span>图片 / 视频缩放</span><kbd>滚轮 / + −</kbd></div>
+          <div class="shortcut-row"><span>重置缩放</span><kbd>0</kbd></div>
+          <div class="shortcut-row"><span>画面设置</span><kbd>顶栏调节按钮</kbd></div>
+          <div class="shortcut-row"><span>旋转图片</span><kbd>R</kbd></div>
+          <div class="shortcut-row"><span>幻灯片</span><kbd>P</kbd></div>
+          <div class="shortcut-row"><span>视频播放 / 暂停</span><kbd>Space / K / 单击</kbd></div>
+          <div class="shortcut-row"><span>视频快退 / 快进 10 秒</span><kbd>J / L</kbd></div>
+          <div class="shortcut-row"><span>音量</span><kbd>W / S</kbd></div>
+          <div class="shortcut-row"><span>倍速</span><kbd>[ / ]</kbd></div>
+          <div class="shortcut-row"><span>亮度</span><kbd>↑ / ↓</kbd></div>
+          <div class="shortcut-row"><span>非视频资源单击返回</span><kbd>单击图片</kbd></div>
+          <div class="shortcut-row"><span>原生全屏</span><kbd>F</kbd></div>
+        </div>
+      </div>
+      <div class="help-engine" id="helpEngine">
+        <div class="engine-line"><span class="privacy-dot"></span><strong>播放引擎检测</strong><span id="engineDetail">正在检测…</span></div>
+        <p>浏览器原生不支持的视频容器（如 MKV、AVI、WMV）会在首次播放时按需转换为 H.264 MP4，并缓存结果，之后秒开。</p>
+      </div>
+      <div class="dialog-section">
+        <div class="dialog-section-title">格式支持</div>
+        <p class="format-copy">图片：JPG、PNG、GIF、WebP、AVIF、HEIC/HEIF、TIFF、BMP、SVG、PSD 及多种相机 RAW（HEIC、TIFF、PSD 等浏览器原生不支持的格式会自动生成预览）；视频：MP4、MOV、MKV、AVI、WMV、WebM、FLV、MPEG、TS、M4V、3GP、RMVB 等。能否解码取决于本机 Pillow / OpenCV / FFmpeg 的编译能力。</p>
+      </div>
+      <div class="help-footer">
+        <span>LumiShelf · 光屉 <b id="versionLabel">v1.0.0</b></span>
+        <span>本地优先 · 零上传 · 无账号</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-layer" id="settingsDialog" hidden>
+    <div class="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">PREFERENCES</div>
+          <h2 id="settingsTitle">设置</h2>
+        </div>
+        <button class="icon-btn" data-close-dialog="settingsDialog" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="settings-body">
+        <section class="settings-section">
+          <div class="dialog-section-title">界面风格</div>
+          <div class="settings-note">只有选择「半透明」主题时，整个程序窗口才会透明；其他主题保持不透明。</div>
+          <div class="style-grid" id="styleGrid"></div>
+          <div class="custom-bg-row">
+            <label class="ghost-btn file-btn"><svg><use href="#i-image"/></svg>自定义背景图片<input type="file" id="customBgInput" accept="image/*" hidden></label>
+            <button class="mini-link" id="clearCustomBg">清除自定义背景</button>
+            <span id="customBgHint">支持 JPG / PNG / WebP</span>
+          </div>
+          <div class="sample-bg-title">或使用内置样例图片作为背景</div>
+          <div class="sample-bg-grid" id="sampleBgGrid"></div>
+          <div class="native-appearance-row native-only">
+            <label title="亚克力：不模糊，能看到背后文字；毛玻璃：强模糊，看不清背后文字">原生透明材质
+              <select id="backdropSelect">
+                <option value="acrylic">亚克力（无模糊，背后文字清晰）</option>
+                <option value="frosted">毛玻璃（强模糊，背后只能看到影子）</option>
+                <option value="mica">Mica（轻微模糊）</option>
+                <option value="micaalt">Mica Alt（中等模糊）</option>
+                <option value="none">无（完全透明，不模糊）</option>
+              </select>
+            </label>
+            <label title="数值越高越透明；只让背景更透出桌面，不淡化文字、图标和图片颜色">整体透明度
+              <input type="range" id="windowOpacity" min="25" max="95" step="1" value="75">
+              <em id="windowOpacityVal">75%</em>
+            </label>
+            <label title="只影响透明模式下的背景区域；0px 最清晰，越高越模糊">透明区域模糊
+              <input type="range" id="overlayBlur" min="0" max="60" step="1" value="0">
+              <em id="overlayBlurVal">0px</em>
+            </label>
+          </div>
+        </section>
+        <section class="settings-section">
+          <div class="dialog-section-title">缩略图加载性能</div>
+          <div class="settings-note">并发越高，缩略图加载越快；过高会占用更多磁盘、网络和 CPU。建议 8–16。</div>
+          <div class="native-appearance-row">
+            <label title="同时请求的缩略图数量；调高后立即生效">缩略图并发数
+              <input type="range" id="thumbConcurrency" min="1" max="32" step="1" value="12">
+              <em id="thumbConcurrencyVal">12</em>
+            </label>
+          </div>
+        </section>
+        <section class="settings-section">
+          <div class="dialog-section-title">快捷键</div>
+          <p class="settings-note">点击右侧按键框，再按下新的按键。A/D 切换资源；视频中方向键左右长按为 6× 快退 / 3× 快进。</p>
+          <div class="shortcut-editor" id="shortcutEditor"></div>
+          <button class="ghost-btn small" id="resetKeysBtn"><svg><use href="#i-refresh"/></svg>恢复默认快捷键</button>
+        </section>
+        <section class="settings-section lan-section" id="lanSection">
+          <div class="dialog-section-title">局域网共享</div>
+          <p class="settings-note">让同一 Wi-Fi 或 Windows 移动热点下的手机/平板，用浏览器远程查看电脑上已扫描的媒体。共享为只读模式；首次连接需要输入访问密码。</p>
+          <div class="lan-password">
+            <label for="lanPasswordInput">局域网访问密码（长期保存，至少 8 位）</label>
+            <div class="lan-password-row">
+              <input id="lanPasswordInput" type="password" minlength="8" autocomplete="new-password" placeholder="设置或修改访问密码" />
+              <button class="ghost-btn small" id="lanPasswordSave">保存密码</button>
+            </div>
+            <div class="lan-password-state" id="lanPasswordState">尚未设置密码</div>
+          </div>
+          <div class="lan-password">
+            <label for="controlPasswordInput">远程控制密码（进入控制模式时每次输入）</label>
+            <div class="lan-password-row">
+              <input id="controlPasswordInput" type="password" minlength="8" autocomplete="new-password" placeholder="设置或修改控制密码" />
+              <button class="ghost-btn small" id="controlPasswordSave">保存控制密码</button>
+            </div>
+            <div class="lan-password-state" id="controlPasswordState">尚未设置控制密码</div>
+          </div>
+          <div class="lan-actions">
+            <button class="ghost-btn small" id="lanStartBtn"><svg><use href="#i-wifi"/></svg>开启局域网访问</button>
+            <button class="ghost-btn small" id="lanStopBtn"><svg><use href="#i-x"/></svg>停止共享</button>
+            <button class="ghost-btn small" id="lanHotspotBtn"><svg><use href="#i-monitor"/></svg>打开移动热点设置</button>
+            <button class="ghost-btn small" id="lanFirewallBtn"><svg><use href="#i-shield"/></svg>修复手机访问</button>
+            <a class="ghost-btn small" id="lanCaBtn" href="/api/lan/ca.crt" download="LumiShelf-Root-CA.crt"><svg><use href="#i-download"/></svg>下载根证书</a>
+            <button class="ghost-btn small" id="lanRevokeBtn"><svg><use href="#i-x"/></svg>断开所有手机</button>
+          </div>
+          <div class="lan-status" id="lanStatus">未开启</div>
+          <div class="lan-status" id="lanCaStatus">根证书将在首次开启共享时生成</div>
+          <div class="lan-qr-wrap" id="lanQrWrap" hidden>
+            <img id="lanQr" alt="手机扫码访问 LumiShelf" />
+            <p class="settings-note lan-qr-hint">用手机相机/浏览器扫一扫，打开后输入访问密码</p>
+          </div>
+          <div class="lan-urls" id="lanUrls"></div>
+          <button class="ghost-btn small lan-copy" id="lanCopyBtn" hidden><svg><use href="#i-external"/></svg>复制访问地址</button>
+          <p class="settings-note lan-note">首次开启可能需要在 Windows 防火墙中允许访问；仅建议在可信网络/个人热点下使用。</p>
+        </section>
+        <section class="settings-section" style="grid-column:1/-1">
+          <div class="dialog-section-title">双端同步</div>
+          <label class="sync-toggle-row">
+            <input type="checkbox" id="syncToggle" checked />
+            <span>启用电脑 / 手机目录自动同步</span>
+          </label>
+          <p class="settings-note">关闭后两端仍可手动刷新，但不会自动跟随对方切换目录。切换目录时建议保持开启。</p>
+          <div class="lan-status" id="syncStatus"></div>
+        </section>
+        <section class="settings-section" style="grid-column:1/-1">
+          <div class="dialog-section-title">缓存治理</div>
+          <p class="settings-note" id="cacheStats">正在读取缓存大小…</p>
+          <button class="ghost-btn small" id="settingsCacheBtn"><svg><use href="#i-trash"/></svg>清理全部缓存</button>
+        </section>
+        <p class="settings-note" style="grid-column:1/-1;text-align:center;padding-top:6px">LumiShelf 光屉 <span id="settingsVersion">v3.7.23</span> · 开发者 Hun</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="context-menu" id="contextMenu" hidden>
+    <button data-menu="settings"><svg><use href="#i-settings"/></svg>设置</button>
+    <button data-menu="styles"><svg><use href="#i-image"/></svg>界面风格</button>
+    <button data-menu="shortcuts"><svg><use href="#i-sliders"/></svg>快捷键</button>
+    <span class="context-sep"></span>
+    <button data-menu="rescan"><svg><use href="#i-refresh"/></svg>重新扫描</button>
+    <button data-menu="download"><svg><use href="#i-download"/></svg>下载当前文件</button>
+    <button data-menu="delete"><svg><use href="#i-trash"/></svg>删除当前文件</button>
+  </div>
+
+  <div class="dialog-layer" id="controlDialog" hidden>
+    <div class="dialog control-dialog" role="dialog" aria-modal="true" aria-labelledby="controlTitle">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">REMOTE CONTROL</div>
+          <h2 id="controlTitle">进入远程控制模式</h2>
+        </div>
+        <button class="icon-btn" data-close-dialog="controlDialog" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="control-body">
+        <p class="settings-note">控制模式允许下载、把媒体删除到电脑回收站，以及上传文件到电脑端「LumiShelf 收件箱」。每次进入都需要输入电脑端设置的控制密码；退出后立即失效。</p>
+        <label for="controlPasswordLogin">控制密码</label>
+        <input id="controlPasswordLogin" type="password" minlength="8" autocomplete="current-password" placeholder="输入远程控制密码" />
+        <p class="control-error" id="controlError"></p>
+        <div class="control-actions">
+          <button class="ghost-btn" data-close-dialog="controlDialog">取消</button>
+          <button class="primary-btn" id="controlLoginBtn">进入控制模式</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="picture-panel" id="picturePanel" hidden>
+    <div class="picture-head">
+      <span><svg><use href="#i-sliders"/></svg>画面设置</span>
+      <button class="icon-btn" id="pictureClose" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <label class="picture-row"><span>亮度</span><input type="range" id="picBrightness" min="50" max="180" step="1" value="100"><em id="picBrightnessVal">100%</em></label>
+    <label class="picture-row"><span>对比度</span><input type="range" id="picContrast" min="50" max="180" step="1" value="100"><em id="picContrastVal">100%</em></label>
+    <label class="picture-row"><span>饱和度</span><input type="range" id="picSaturation" min="0" max="200" step="1" value="100"><em id="picSaturationVal">100%</em></label>
+    <label class="picture-row"><span>锐化</span><input type="range" id="picSharpen" min="0" max="100" step="1" value="0"><em id="picSharpenVal">0%</em></label>
+    <label class="picture-switch"><span>平滑插值放大</span><input type="checkbox" id="picInterpolate" checked></label>
+    <button class="ghost-btn small" id="pictureReset"><svg><use href="#i-refresh"/></svg>重置画面参数</button>
+  </div>
+
+  <div class="dialog-layer" id="adminNoticeDialog" hidden>
+    <div class="dialog admin-notice-dialog" role="dialog" aria-modal="true" aria-labelledby="adminNoticeTitle">
+      <div class="dialog-head"><div><div class="eyebrow">FIRST RUN · ADMINISTRATOR</div><h2 id="adminNoticeTitle">为什么需要管理员权限</h2></div></div>
+      <div class="admin-notice-body">
+        <p>LumiShelf 需要管理员权限，主要用于：</p>
+        <ul>
+          <li>删除受保护目录中的媒体文件到回收站</li>
+          <li>把文件移动到你选择的任意磁盘位置</li>
+          <li>避免 Windows 对文件操作反复弹出权限请求</li>
+        </ul>
+        <p class="settings-note">程序不会联网上传文件，也不会修改与媒体浏览无关的系统设置。</p>
+        <button class="primary-btn" id="adminNoticeOk">知道了，继续使用</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="treemap-tooltip" id="treemapTooltip" hidden></div>
+
+  <script src="/static/app.js?v=3.7.23"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

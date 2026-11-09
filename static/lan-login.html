@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LumiShelf · 局域网登录</title>
+  <link rel="stylesheet" href="/static/lan-login.css" />
+  <script defer src="/static/lan-login.js"></script>
+</head>
+<body>
+  <main class="login-card">
+    <div class="brand">LumiShelf <span>光屉</span></div>
+    <h1>局域网访问</h1>
+    <p class="hint">请输入电脑端设置的访问密码。首次打开时浏览器可能提示证书不受信任，这是自签名 HTTPS 证书；继续访问后密码会加密传输。</p>
+    <form id="loginForm" autocomplete="on">
+      <label for="password">访问密码</label>
+      <input id="password" name="password" type="password" inputmode="text" autocomplete="current-password" minlength="8" required autofocus />
+      <button id="loginButton" type="submit">进入媒体库</button>
+    </form>
+    <p id="message" class="message" role="alert"></p>
+    <p class="cert-hint">第一次使用建议先 <a href="/api/lan/ca.crt">下载 LumiShelf 根证书</a> 并在手机中安装、信任；之后重新打开本页就不会再出现证书警告。</p>
+    <p class="foot">只读访问 · 开发者 Hun</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(3, 7, 23, 0),
+    prodvers=(3, 7, 23, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '080404B0',
+          [
+            StringStruct('CompanyName', 'Hun'),
+            StringStruct('FileDescription', 'LumiShelf 本地影像库 by Hun'),
+            StringStruct('FileVersion', '3.7.23'),
+            StringStruct('InternalName', 'LumiShelf'),
+            StringStruct('LegalCopyright', 'Copyright (c) 2026 Hun'),
+            StringStruct('OriginalFilename', 'LumiShelf.exe'),
+            StringStruct('ProductName', 'LumiShelf 光屉'),
+            StringStruct('ProductVersion', '3.7.23'),
+            StringStruct('Comments', 'Developer: Hun')
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

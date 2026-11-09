@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --card: #151b24;
+  --border: #2a3442;
+  --text: #e8eef6;
+  --soft: #95a3b8;
+  --accent: #7dd3fc;
+  --danger: #fb7185;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(56, 189, 248, .18), transparent 34rem),
+    radial-gradient(circle at 90% 100%, rgba(168, 85, 247, .12), transparent 30rem),
+    var(--bg);
+  color: var(--text);
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+}
+.login-card {
+  width: min(420px, 100%);
+  padding: 30px 26px 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(21, 27, 36, .94);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(14px);
+}
+.brand { font-size: 13px; letter-spacing: .18em; color: var(--accent); font-weight: 700; }
+.brand span { color: var(--soft); font-weight: 500; letter-spacing: .1em; }
+h1 { margin: 20px 0 8px; font-size: 24px; font-weight: 650; }
+.hint { margin: 0 0 20px; color: var(--soft); font-size: 12px; line-height: 1.75; }
+label { display: block; margin-bottom: 7px; color: var(--soft); font-size: 11px; }
+input {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0e141c;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+}
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(125, 211, 252, .12); }
+button {
+  width: 100%;
+  height: 46px;
+  margin-top: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #08111c;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: wait; }
+.message { min-height: 20px; margin: 12px 0 0; color: var(--danger); font-size: 12px; line-height: 1.5; }
+.cert-hint { margin: 10px 0 0; color: var(--soft); font-size: 10px; line-height: 1.65; }
+.cert-hint a { color: var(--accent); text-decoration: none; }
+.cert-hint a:hover { text-decoration: underline; }
+.foot { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--border); color: var(--soft); font-size: 10px; text-align: center; }
